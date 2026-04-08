@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AromaNature - Doğal Aromaterapi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-lora@5/index.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@5/index.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: { 50: '#f6f7f4', 100: '#e8ebe3', 200: '#d3d9c8', 300: '#b3bea1', 400: '#94a37b', 500: '#7a8c60', 600: '#5f6f4a', 700: '#4c593c', 800: '#3f4933', 900: '#363f2e' },
+                        lavender: { 50: '#f5f0ff', 100: '#ede0ff', 200: '#dfc7ff', 300: '#c9a0ff', 400: '#b06eff', 500: '#9b42f5', 600: '#8627e0', 700: '#731fc4', 800: '#5e1c9f', 900: '#4f1c82' },
+                        warm: { 50: '#fdf8f0', 100: '#f9eddc', 200: '#f3dbb6', 300: '#ecc68a', 400: '#e4ad62', 500: '#dd9543', 600: '#cc7a35', 700: '#a9602e', 800: '#884f2b', 900: '#704125' }
+                    },
+                    fontFamily: {
+                        serif: ['Lora', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; }
+        .font-serif { font-family: 'Lora', serif; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(3deg); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(-3deg); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(122, 140, 96, 0.2); }
+            50% { box-shadow: 0 0 40px rgba(122, 140, 96, 0.4); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 0.4; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+        @keyframes petalFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-float-reverse { animation: floatReverse 7s ease-in-out infinite; }
+        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+        .animate-fade-in-left { animation: fadeInLeft 0.8s ease-out forwards; }
+        .animate-fade-in-right { animation: fadeInRight 0.8s ease-out forwards; }
+        .animate-scale-in { animation: scaleIn 0.6s ease-out forwards; }
+        .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+        .animate-breathe { animation: breathe 4s ease-in-out infinite; }
+        
+        .shimmer-text {
+            background: linear-gradient(90deg, #7a8c60 0%, #b3bea1 25%, #7a8c60 50%, #b3bea1 75%, #7a8c60 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+        
+        .scroll-reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+        .scroll-reveal-left { opacity: 0; transform: translateX(-40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .scroll-reveal-left.visible { opacity: 1; transform: translateX(0); }
+        .scroll-reveal-right { opacity: 0; transform: translateX(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .scroll-reveal-right.visible { opacity: 1; transform: translateX(0); }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #f6f7f4 0%, #e8ebe3 30%, #d3d9c8 60%, #f5f0ff 100%);
+        }
+        
+        .product-card:hover .product-img { transform: scale(1.08) rotate(2deg); }
+        .product-img { transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #7a8c60, #b3bea1);
+            transition: width 0.3s ease;
+            border-radius: 1px;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        
+        .petal {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.6;
+        }
+        
+        .breath-circle {
+            animation: breathe 4s ease-in-out infinite;
+        }
+        
+        .oil-diffuse {
+            filter: drop-shadow(0 4px 6px rgba(122, 140, 96, 0.2));
+        }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f6f7f4; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #b3bea1, #7a8c60); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #5f6f4a; }
+
+        .modal-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .modal-content {
+            transform: translateY(20px) scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        .counter-number {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="bg-sage-50 text-sage-900 overflow-x-hidden">
+
+    <!-- Falling Petals Container -->
+    <div id="petals-container" class="fixed inset-0 pointer-events-none z-50"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-40 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#home" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-sage-400 to-sage-600 flex items-center justify-center text-white text-lg font-serif italic group-hover:scale-110 transition-transform duration-300">A</div>
+                    <span class="font-serif text-2xl font-bold text-sage-800">Aroma<span class="text-sage-500">Nature</span></span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="nav-link text-sm font-medium text-sage-700 hover:text-sage-900 transition-colors active">Ana Sayfa</a>
+                    <a href="#about" class="nav-link text-sm font-medium text-sage-700 hover:text-sage-900 transition-colors">Hakkımızda</a>
+                    <a href="#products" class="nav-link text-sm font-medium text-sage-700 hover:text-sage-900 transition-colors">Ürünler</a>
+                    <a href="#benefits" class="nav-link text-sm font-medium text-sage-700 hover:text-sage-900 transition-colors">Faydalar</a>
+                    <a href="#testimonials" class="nav-link text-sm font-medium text-sage-700 hover:text-sage-900 transition-colors">Yorumlar</a>
+                    <a href="#contact" class="nav-link text-sm font-medium text-sage-700 hover:text-sage-900 transition-colors">İletişim</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="cart-btn" class="relative p-2 text-sage-700 hover:text-sage-900 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        <span id="cart-count" class="absolute -top-1 -right-1 w-5 h-5 bg-sage-500 text-white text-xs rounded-full flex items-center justify-center opacity-0 transition-opacity duration-300">0</span>
+                    </button>
+                    <button id="mobile-menu-btn" class="md:hidden p-2 text-sage-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-lg border-t border-sage-200">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#home" class="block py-2 text-sage-700 hover:text-sage-900 font-medium">Ana Sayfa</a>
+                <a href="#about" class="block py-2 text-sage-700 hover:text-sage-900 font-medium">Hakkımızda</a>
+                <a href="#products" class="block py-2 text-sage-700 hover:text-sage-900 font-medium">Ürünler</a>
+                <a href="#benefits" class="block py-2 text-sage-700 hover:text-sage-900 font-medium">Faydalar</a>
+                <a href="#testimonials" class="block py-2 text-sage-700 hover:text-sage-900 font-medium">Yorumlar</a>
+                <a href="#contact" class="block py-2 text-sage-700 hover:text-sage-900 font-medium">İletişim</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen hero-gradient flex items-center overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 right-10 w-64 h-64 bg-lavender-200/20 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute bottom-20 left-10 w-80 h-80 bg-sage-300/20 rounded-full blur-3xl animate-float-reverse"></div>
+        <div class="absolute top-1/2 right-1/4 w-40 h-40 bg-warm-200/20 rounded-full blur-2xl animate-float"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="animate-fade-in-left" style="animation-delay: 0.2s;">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage-100/80 border border-sage-200 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-sage-500 animate-pulse"></span>
+                        <span class="text-sm font-medium text-sage-700">%100 Doğal & Organik</span>
+                    </div>
+                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+                        Doğal <span class="shimmer-text italic">Aromalar</span><br>
+                        <span class="text-sage-600">ile Yaşamınızı</span><br>
+                        Dönüştürün
+                    </h1>
+                    <p class="text-lg text-sage-600 mb-8 leading-relaxed max-w-lg">
+                        Saf esansiyel yağlar ve doğal bitki özleri ile ruhunuzu ve bedeninizi besleyin. Aromaterapi dünyasına adım atın.
+                    </p>
+                    <div class="flex flex-wrap gap-4 mb-12">
+                        <a href="#products" class="group inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-sage-500 to-sage-600 text-white rounded-full font-medium hover:shadow-lg hover:shadow-sage-300/50 transition-all duration-300 hover:-translate-y-0.5">
+                            Ürünleri Keşfet
+                            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                        <a href="#about" class="inline-flex items-center gap-2 px-8 py-4 border-2 border-sage-400 text-sage-700 rounded-full font-medium hover:bg-sage-50 transition-all duration-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Hikayemiz
+                        </a>
+                    </div>
+                    <div class="flex items-center gap-8">
+                        <div>
+                            <div class="text-3xl font-bold text-sage-800 counter-number" data-target="5000">0</div>
+                            <div class="text-sm text-sage-500">Mutlu Müşteri</div>
+                        </div>
+                        <div class="w-px h-12 bg-sage-300"></div>
+                        <div>
+                            <div class="text-3xl font-bold text-sage-800 counter-number" data-target="50">0</div>
+                            <div class="text-sm text-sage-500">Ürün Çeşidi</div>
+                        </div>
+                        <div class="w-px h-12 bg-sage-300"></div>
+                        <div>
+                            <div class="text-3xl font-bold text-sage-800 counter-number" data-target="100">0</div>
+                            <div class="text-sm text-sage-500">% Organik</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="animate-fade-in-right relative" style="animation-delay: 0.4s;">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-sage-200/50 to-lavender-200/50 rounded-3xl transform rotate-3"></div>
+                        <img src="https://image.qwenlm.ai/public_source/82bc56c7-affb-4a8d-b6a9-68a890f7d22a/11630fd44-88bc-4983-bfa3-2d0e38aef26b.png" alt="Aromaterapi Ürünleri" class="relative rounded-3xl shadow-2xl w-full object-cover h-[500px] animate-breathe">
+                        <div class="absolute -bottom-6 -left-6 glass-card rounded-2xl p-4 shadow-lg">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full bg-sage-100 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-sage-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-sage-800">Premium Kalite</div>
+                                    <div class="text-sm text-sage-500">Saf & Doğal İçerik</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 glass-card rounded-2xl p-3 shadow-lg animate-float">
+                            <div class="flex items-center gap-2">
+                                <span class="text-2xl">🌿</span>
+                                <span class="text-sm font-medium text-sage-700">Organik Sertifikalı</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-sage-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-sage-300 via-lavender-300 to-sage-300"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="scroll-reveal-left relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <img src="https://image.qwenlm.ai/public_source/82bc56c7-affb-4a8d-b6a9-68a890f7d22a/113ac58bc-2510-4c0a-a560-f2e4f2a65160.png" alt="Lavender Tarlası" class="rounded-2xl shadow-lg w-full h-64 object-cover hover:scale-105 transition-transform duration-500">
+                            <div class="bg-sage-100 rounded-2xl p-6">
+                                <div class="text-4xl mb-2">🌱</div>
+                                <div class="font-bold text-sage-800 text-lg">Doğadan Sofraya</div>
+                                <p class="text-sm text-sage-600 mt-1">Sürdürülebilir tarım</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 pt-8">
+                            <div class="bg-lavender-50 rounded-2xl p-6">
+                                <div class="text-4xl mb-2">✨</div>
+                                <div class="font-bold text-sage-800 text-lg">Uzman Ekip</div>
+                                <p class="text-sm text-sage-600 mt-1">15+ yıl deneyim</p>
+                            </div>
+                            <img src="https://image.qwenlm.ai/public_source/82bc56c7-affb-4a8d-b6a9-68a890f7d22a/10d681615-7e31-4bc9-b0a9-01faae2885ba.png" alt="Esansiyel Yağ" class="rounded-2xl shadow-lg w-full h-64 object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-reveal-right">
+                    <span class="inline-block px-4 py-1 rounded-full bg-sage-100 text-sage-600 text-sm font-medium mb-4">Hikayemiz</span>
+                    <h2 class="font-serif text-4xl lg:text-5xl font-bold mb-6">Doğanın Şifalı Kollarında Bir <span class="text-sage-500 italic">Yolculuk</span></h2>
+                    <p class="text-sage-600 text-lg leading-relaxed mb-6">
+                        2010 yılından bu yana, dünyanın dört bir yanından topladığımız en kaliteli bitki ve çiçek özleriyle doğal aromaterapi ürünleri üretiyoruz. Her damla yağımız, doğanın bize sunduğu eşsiz şifa gücünü taşır.
+                    </p>
+                    <p class="text-sage-600 leading-relaxed mb-8">
+                        Çiftliklerimizde yetiştirilen lavanta, okaliptüs, nane ve daha birçok bitki, geleneksel yöntemlerle damıtılarak saf esansiyel yağlara dönüştürülür. Bu süreçte hiçbir kimyasal katkı kullanılmaz.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-sage-100 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-sage-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-sage-800">%100 Organik</div>
+                                <div class="text-sm text-sage-500">Kimyasal içeriksiz</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-sage-100 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-sage-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-sage-800">Vegan Dostu</div>
+                                <div class="text-sm text-sage-500">Hayvanlar üzerinde test edilmez</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-sage-100 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-sage-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-sage-800">Eko-Sertifika</div>
+                                <div class="text-sm text-sage-500">Uluslararası sertifikalı</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-sage-100 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-sage-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-sage-800">Geri Dönüşümlü</div>
+                                <div class="text-sm text-sage-500">Çevre dostu ambalaj</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-24 bg-sage-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="inline-block px-4 py-1 rounded-full bg-sage-100 text-sage-600 text-sm font-medium mb-4">Ürün Koleksiyonu</span>
+                <h2 class="font-serif text-4xl lg:text-5xl font-bold mb-4">Özel <span class="text-sage-500 italic">Ürünlerimiz</span></h2>
+                <p class="text-sage-600 text-lg max-w-2xl mx-auto">Her biri özenle hazırlanmış, doğanın en saf hallerini sunan aromaterapi ürünlerimizi keşfedin.</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 scroll-reveal">
+                <button class="filter-btn active px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-sage-500 text-white" data-filter="all">Tümü</button>
+                <button class="filter-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-white text-sage-600 hover:bg-sage-100" data-filter="oil">Esansiyel Yağlar</button>
+                <button class="filter-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-white text-sage-600 hover:bg-sage-100" data-filter="candle">Aromaterapi Mumları</button>
+                <button class="filter-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-white text-sage-600 hover:bg-sage-100" data-filter="diffuser">Difüzörler</button>
+                <button class="filter-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-white text-sage-600 hover:bg-sage-100" data-filter="set">Setler</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Products will be injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-sage-50/50 via-transparent to-lavender-50/50"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="inline-block px-4 py-1 rounded-full bg-lavender-100 text-lavender-700 text-sm font-medium mb-4">Neden Aromaterapi?</span>
+                <h2 class="font-serif text-4xl lg:text-5xl font-bold mb-4">Aromaterapinin <span class="text-sage-500 italic">Faydaları</span></h2>
+                <p class="text-sage-600 text-lg max-w-2xl mx-auto">Bilimsel olarak kanıtlanmış aromaterapi faydaları ile yaşam kalitenizi artırın.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Benefit Card 1 -->
+                <div class="scroll-reveal group bg-gradient-to-br from-sage-50 to-white rounded-3xl p-8 border border-sage-100 hover:shadow-xl hover:shadow-sage-200/50 transition-all duration-500 hover:-translate-y-2">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sage-200 to-sage-300 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-3xl">😴</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-sage-800 mb-3">Daha İyi Uyku</h3>
+                    <p class="text-sage-600 leading-relaxed">Lavanta ve papatya özleri, sinir sistemini yatıştırarak daha derin ve kaliteli bir uyku deneyimi sağlar.</p>
+                </div>
+                <!-- Benefit Card 2 -->
+                <div class="scroll-reveal group bg-gradient-to-br from-lavender-50 to-white rounded-3xl p-8 border border-lavender-100 hover:shadow-xl hover:shadow-lavender-200/50 transition-all duration-500 hover:-translate-y-2" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-lavender-200 to-lavender-300 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-3xl">🧘</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-sage-800 mb-3">Stres Yönetimi</h3>
+                    <p class="text-sage-600 leading-relaxed">Bergamot ve ylang ylang, kortizol seviyesini düşürerek günlük stresle başa çıkmanıza yardımcı olur.</p>
+                </div>
+                <!-- Benefit Card 3 -->
+                <div class="scroll-reveal group bg-gradient-to-br from-warm-50 to-white rounded-3xl p-8 border border-warm-100 hover:shadow-xl hover:shadow-warm-200/50 transition-all duration-500 hover:-translate-y-2" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-warm-200 to-warm-300 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-3xl">⚡</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-sage-800 mb-3">Enerji Artışı</h3>
+                    <p class="text-sage-600 leading-relaxed">Nane, biberiye ve limon özleri zihinsel berraklığı artırır ve gün boyunca enerjik kalmanızı sağlar.</p>
+                </div>
+                <!-- Benefit Card 4 -->
+                <div class="scroll-reveal group bg-gradient-to-br from-rose-50 to-white rounded-3xl p-8 border border-rose-100 hover:shadow-xl hover:shadow-rose-200/50 transition-all duration-500 hover:-translate-y-2">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-200 to-rose-300 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-3xl">💆</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-sage-800 mb-3">Ağrı Giderici</h3>
+                    <p class="text-sage-600 leading-relaxed">Okaliptüs ve çay ağacı yağları, kas ağrılarını hafifletir ve rahatlatıcı bir masaj deneyimi sunar.</p>
+                </div>
+                <!-- Benefit Card 5 -->
+                <div class="scroll-reveal group bg-gradient-to-br from-teal-50 to-white rounded-3xl p-8 border border-teal-100 hover:shadow-xl hover:shadow-teal-200/50 transition-all duration-500 hover:-translate-y-2" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-200 to-teal-300 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-3xl">🫁</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-sage-800 mb-3">Solunum Desteği</h3>
+                    <p class="text-sage-600 leading-relaxed">Okaliptüs ve nane buharı, solunum yollarını açar ve nefes almayı kolaylaştırır.</p>
+                </div>
+                <!-- Benefit Card 6 -->
+                <div class="scroll-reveal group bg-gradient-to-br from-amber-50 to-white rounded-3xl p-8 border border-amber-100 hover:shadow-xl hover:shadow-amber-200/50 transition-all duration-500 hover:-translate-y-2" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-200 to-amber-300 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-3xl">🌟</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-sage-800 mb-3">Ruh Halini İyileştirme</h3>
+                    <p class="text-sage-600 leading-relaxed">Portakal ve tarçın aromaları mutluluk hormonlarını tetikler, kendinizi daha iyi hissetmenizi sağlar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breathing Exercise Interactive Section -->
+    <section class="py-24 bg-gradient-to-br from-sage-600 to-sage-800 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-40 h-40 rounded-full bg-white"></div>
+            <div class="absolute bottom-10 right-20 w-60 h-60 rounded-full bg-white"></div>
+            <div class="absolute top-1/2 left-1/2 w-80 h-80 rounded-full bg-white -translate-x-1/2 -translate-y-1/2"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 text-center relative">
+            <div class="scroll-reveal">
+                <span class="inline-block px-4 py-1 rounded-full bg-white/20 text-white/90 text-sm font-medium mb-4">İnteraktif Deneyim</span>
+                <h2 class="font-serif text-4xl lg:text-5xl font-bold mb-4">Nefes Egzersizi</h2>
+                <p class="text-white/80 text-lg mb-12 max-w-xl mx-auto">Lavanta aromasını hayal edin ve bu rehberli nefes egzersizi ile içinizi rahatlatın.</p>
+            </div>
+            
+            <div id="breath-container" class="flex flex-col items-center gap-8">
+                <div class="relative">
+                    <div id="breath-circle-outer" class="w-48 h-48 rounded-full border-4 border-white/30 flex items-center justify-center transition-all duration-1000">
+                        <div id="breath-circle-inner" class="w-32 h-32 rounded-full bg-white/20 flex items-center justify-center transition-all duration-1000">
+                            <span id="breath-text" class="text-xl font-serif font-bold">Başlat</span>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 w-48 h-48 rounded-full border-2 border-white/10 animate-ping" id="breath-ping"></div>
+                </div>
+                <div id="breath-instruction" class="text-white/90 text-lg font-medium">Nefes egzersizini başlatmak için tıklayın</div>
+                <div class="flex gap-4">
+                    <button id="breath-start-btn" class="px-8 py-3 bg-white/20 hover:bg-white/30 rounded-full font-medium transition-all duration-300 backdrop-blur-sm">
+                        Başlat
+                    </button>
+                    <button id="breath-stop-btn" class="px-8 py-3 bg-white/10 hover:bg-white/20 rounded-full font-medium transition-all duration-300 backdrop-blur-sm hidden">
+                        Durdur
+                    </button>
+                </div>
+                <div class="flex items-center gap-2 text-white/60 text-sm">
+                    <span class="w-2 h-2 rounded-full bg-lavender-400 animate-pulse"></span>
+                    4-7-8 tekniği: 4 saniye nefes al, 7 saniye tut, 8 saniye ver
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 bg-sage-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="inline-block px-4 py-1 rounded-full bg-warm-100 text-warm-700 text-sm font-medium mb-4">Müşteri Yorumları</span>
+                <h2 class="font-serif text-4xl lg:text-5xl font-bold mb-4">Müşterilerimiz <span class="text-sage-500 italic">Ne Diyor?</span></h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="scroll-reveal bg-white rounded-3xl p-8 shadow-sm hover:shadow-lg transition-shadow duration-300">
+                    <div class="flex items-center gap-1 mb-4">
+                        <span class="text-yellow-400">★★★★★</span>
+                    </div>
+                    <p class="text-sage-600 leading-relaxed mb-6">"Lavanta yağı sayesinde uyku kalitem inanılmaz arttı. Artık her gece huzur içinde uyuyorum. Kesinlikle tavsiye ederim!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-sage-300 to-sage-500 flex items-center justify-center text-white font-bold">AY</div>
+                        <div>
+                            <div class="font-semibold text-sage-800">Ayşe Yılmaz</div>
+                            <div class="text-sm text-sage-500">İstanbul</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="scroll-reveal bg-white rounded-3xl p-8 shadow-sm hover:shadow-lg transition-shadow duration-300" style="transition-delay: 0.1s;">
+                    <div class="flex items-center gap-1 mb-4">
+                        <span class="text-yellow-400">★★★★★</span>
+                    </div>
+                    <p class="text-sage-600 leading-relaxed mb-6">"Difüzör seti evimize muhteşem bir ambiyans kattı. Misafirlerimiz sürekli nereden aldığımızı soruyor. Kalitesi çok yüksek."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-lavender-300 to-lavender-500 flex items-center justify-center text-white font-bold">MK</div>
+                        <div>
+                            <div class="font-semibold text-sage-800">Mehmet Kaya</div>
+                            <div class="text-sm text-sage-500">Ankara</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="scroll-reveal bg-white rounded-3xl p-8 shadow-sm hover:shadow-lg transition-shadow duration-300" style="transition-delay: 0.2s;">
+                    <div class="flex items-center gap-1 mb-4">
+                        <span class="text-yellow-400">★★★★★</span>
+                    </div>
+                    <p class="text-sage-600 leading-relaxed mb-6">"Aromaterapi mumları ofis masamın vazgeçilmezi oldu. Konsantrasyonum arttı ve gün boyu daha enerjik hissediyorum."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-warm-300 to-warm-500 flex items-center justify-center text-white font-bold">ZD</div>
+                        <div>
+                            <div class="font-semibold text-sage-800">Zeynep Demir</div>
+                            <div class="text-sm text-sage-500">İzmir</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="scroll-reveal-left">
+                    <span class="inline-block px-4 py-1 rounded-full bg-sage-100 text-sage-600 text-sm font-medium mb-4">İletişim</span>
+                    <h2 class="font-serif text-4xl lg:text-5xl font-bold mb-6">Bizimle <span class="text-sage-500 italic">İletişime</span> Geçin</h2>
+                    <p class="text-sage-600 text-lg mb-8 leading-relaxed">Sorularınız, önerileriniz veya özel sipariş talepleriniz için bize ulaşın. Size en kısa sürede dönüş yapacağız.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-sage-100 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-sage-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-sage-800">Adres</div>
+                                <div class="text-sage-500">Bağdat Caddesi No:123, Kadıköy, İstanbul</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-sage-100 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-sage-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-sage-800">Telefon</div>
+                                <div class="text-sage-500">+90 (216) 555 0123</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-sage-100 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-sage-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-sage-800">E-posta</div>
+                                <div class="text-sage-500">info@aromanature.com.tr</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 mt-8">
+                        <a href="#" class="w-10 h-10 rounded-full bg-sage-100 flex items-center justify-center text-sage-600 hover:bg-sage-500 hover:text-white transition-all duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-sage-100 flex items-center justify-center text-sage-600 hover:bg-sage-500 hover:text-white transition-all duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-sage-100 flex items-center justify-center text-sage-600 hover:bg-sage-500 hover:text-white transition-all duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal-right">
+                    <form id="contact-form" class="bg-sage-50 rounded-3xl p-8 lg:p-10">
+                        <h3 class="font-serif text-2xl font-bold text-sage-800 mb-6">Bize Yazın</h3>
+                        <div class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-medium text-sage-700 mb-2">Ad Soyad</label>
+                                    <input type="text" required class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-white focus:ring-2 focus:ring-sage-400 focus:border-transparent outline-none transition-all duration-300" placeholder="Adınız Soyadınız">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-sage-700 mb-2">E-posta</label>
+                                    <input type="email" required class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-white focus:ring-2 focus:ring-sage-400 focus:border-transparent outline-none transition-all duration-300" placeholder="ornek@mail.com">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-sage-700 mb-2">Konu</label>
+                                <select class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-white focus:ring-2 focus:ring-sage-400 focus:border-transparent outline-none transition-all duration-300">
+                                    <option>Genel Bilgi</option>
+                                    <option>Ürün Danışmanlığı</option>
+                                    <option>Sipariş Durumu</option>
+                                    <option>Toplu Alım</option>
+                                    <option>Diğer</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-sage-700 mb-2">Mesajınız</label>
+                                <textarea rows="5" required class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-white focus:ring-2 focus:ring-sage-400 focus:border-transparent outline-none transition-all duration-300 resize-none" placeholder="Mesajınızı buraya yazın..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-4 bg-gradient-to-r from-sage-500 to-sage-600 text-white rounded-xl font-medium hover:shadow-lg hover:shadow-sage-300/50 transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                                <span>Mesaj Gönder</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </div>
+                        <div id="form-success" class="hidden mt-4 p-4 bg-sage-100 rounded-xl text-sage-700 text-center font-medium">
+                            ✅ Mesajınız başarıyla gönderildi! En kısa sürede size dönüş yapacağız.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-sage-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-sage-400 to-sage-600 flex items-center justify-center text-white text-lg font-serif italic">A</div>
+                        <span class="font-serif text-2xl font-bold">Aroma<span class="text-sage-400">Nature</span></span>
+                    </div>
+                    <p class="text-sage-400 leading-relaxed mb-6">Doğanın şifalı gücünü evinize taşıyoruz. Saf esansiyel yağlar ve aromaterapi ürünleri ile yaşam kalitenizi artırın.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Hızlı Linkler</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-sage-400 hover:text-white transition-colors">Ana Sayfa</a></li>
+                        <li><a href="#about" class="text-sage-400 hover:text-white transition-colors">Hakkımızda</a></li>
+                        <li><a href="#products" class="text-sage-400 hover:text-white transition-colors">Ürünler</a></li>
+                        <li><a href="#benefits" class="text-sage-400 hover:text-white transition-colors">Faydalar</a></li>
+                        <li><a href="#contact" class="text-sage-400 hover:text-white transition-colors">İletişim</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Ürün Kategorileri</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sage-400 hover:text-white transition-colors">Esansiyel Yağlar</a></li>
+                        <li><a href="#" class="text-sage-400 hover:text-white transition-colors">Aromaterapi Mumları</a></li>
+                        <li><a href="#" class="text-sage-400 hover:text-white transition-colors">Difüzörler</a></li>
+                        <li><a href="#" class="text-sage-400 hover:text-white transition-colors">Hediye Setleri</a></li>
+                        <li><a href="#" class="text-sage-400 hover:text-white transition-colors">Cilt Bakım</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Bülten Aboneliği</h4>
+                    <p class="text-sage-400 mb-4">Yeni ürünler ve özel fırsatlar hakkında bilgi alın.</p>
+                    <form id="newsletter-form" class="flex gap-2">
+                        <input type="email" required placeholder="E-posta adresiniz" class="flex-1 px-4 py-3 rounded-xl bg-sage-800 border border-sage-700 text-white placeholder-sage-500 focus:ring-2 focus:ring-sage-400 outline-none text-sm">
+                        <button type="submit" class="px-4 py-3 bg-sage-500 hover:bg-sage-400 rounded-xl transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                        </button>
+                    </form>
+                    <div id="newsletter-success" class="hidden mt-3 text-sm text-sage-400">✅ Bültenimize başarıyla abone oldunuz!</div>
+                </div>
+            </div>
+            <div class="border-t border-sage-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sage-500 text-sm">© 2026 AromaNature. Tüm hakları saklıdır.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-sage-500 hover:text-white text-sm transition-colors">Gizlilik Politikası</a>
+                    <a href="#" class="text-sage-500 hover:text-white text-sm transition-colors">Kullanım Koşulları</a>
+                    <a href="#" class="text-sage-500 hover:text-white text-sm transition-colors">KVKK</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="modal-content bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="relative">
+                <button id="modal-close" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/80 backdrop-blur flex items-center justify-center hover:bg-white transition-colors shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+                <img id="modal-image" src="" alt="" class="w-full h-64 object-cover rounded-t-3xl">
+            </div>
+            <div class="p-8">
+                <div class="flex items-center gap-2 mb-2">
+                    <span id="modal-category" class="px-3 py-1 rounded-full bg-sage-100 text-sage-600 text-xs font-medium"></span>
+                    <div id="modal-stars" class="text-yellow-400 text-sm"></div>
+                </div>
+                <h3 id="modal-title" class="font-serif text-2xl font-bold text-sage-800 mb-2"></h3>
+                <p id="modal-desc" class="text-sage-600 mb-6 leading-relaxed"></p>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span id="modal-price" class="text-3xl font-bold text-sage-800"></span>
+                        <span class="text-sage-500 text-sm ml-1">/ adet</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center border border-sage-200 rounded-xl overflow-hidden">
+                            <button id="qty-minus" class="px-3 py-2 hover:bg-sage-50 transition-colors">−</button>
+                            <span id="modal-qty" class="px-4 py-2 font-medium min-w-[40px] text-center">1</span>
+                            <button id="qty-plus" class="px-3 py-2 hover:bg-sage-50 transition-colors">+</button>
+                        </div>
+                        <button id="modal-add-cart" class="px-6 py-3 bg-gradient-to-r from-sage-500 to-sage-600 text-white rounded-xl font-medium hover:shadow-lg transition-all duration-300">
+                            Sepete Ekle
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-0 z-50 pointer-events-none">
+        <div id="cart-backdrop" class="absolute inset-0 bg-black/50 opacity-0 transition-opacity duration-300"></div>
+        <div id="cart-panel" class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 pointer-events-auto flex flex-col">
+            <div class="p-6 border-b border-sage-100 flex items-center justify-between">
+                <h3 class="font-serif text-xl font-bold text-sage-800">Sepetim</h3>
+                <button id="cart-close" class="w-10 h-10 rounded-full hover:bg-sage-50 flex items-center justify-center transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <div id="cart-empty" class="text-center py-12">
+                    <span class="text-6xl mb-4 block">🛒</span>
+                    <p class="text-sage-500">Sepetiniz boş</p>
+                </div>
+            </div>
+            <div id="cart-footer" class="hidden p-6 border-t border-sage-100">
+                <div class="flex justify-between mb-4">
+                    <span class="font-medium text-sage-700">Toplam:</span>
+                    <span id="cart-total" class="font-bold text-xl text-sage-800">₺0</span>
+                </div>
+                <button class="w-full py-4 bg-gradient-to-r from-sage-500 to-sage-600 text-white rounded-xl font-medium hover:shadow-lg transition-all duration-300">
+                    Siparişi Tamamla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-8 right-8 z-50 transform translate-y-20 opacity-0 transition-all duration-500 pointer-events-none">
+        <div class="bg-sage-800 text-white px-6 py-4 rounded-2xl shadow-xl flex items-center gap-3">
+            <svg class="w-5 h-5 text-sage-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span id="toast-text" class="font-medium"></span>
+        </div>
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            { id: 1, name: "Lavanta Esansiyel Yağı", price: 189, category: "oil", desc: "Provensal lavanta bitkisinden soğuk sıkım yöntemiyle elde edilen saf esansiyel yağ. Uyku kalitesini artırır, stresi azaltır.", rating: 5, badge: "Çok Satan", img: "https://image.qwenlm.ai/public_source/82bc56c7-affb-4a8d-b6a9-68a890f7d22a/11630fd44-88bc-4983-bfa3-2d0e38aef26b.png" },
+            { id: 2, name: "Okaliptüs Yağı", price: 159, category: "oil", desc: "Avustralya okaliptüs yapraklarından damıtılmış saf yağ. Solunum yollarını açar, ferahlatıcı etkisi vardır.", rating: 5, badge: "Yeni", img: "https://image.qwenlm.ai/public_source/82bc56c7-affb-4a8d-b6a9-68a890f7d22a/10d681615-7e31-4bc9-b0a9-01faae2885ba.png" },
+            { id: 3, name: "Lavanta Kokulu Mum", price: 249, category: "candle", desc: "Soya wax ile üretilmiş, saf lavanta esansiyel yağı ile kokulandırılmış el yapımı aromaterapi mumu.", rating: 4, badge: "", img: "https://image.qwenlm.ai/public_source/82bc56c7-affb-4a8d-b6a9-68a890f7d22a/11630fd44-88bc-4983-bfa3-2d0e38aef26b.png" },
+            { id: 4, name: "Bambu Difüzör", price: 349, category: "diffuser", desc: "Doğal bambu ve ultrasonik teknoloji ile çalışır. 300ml kapasitesi ile 8 saate kadar kesintisiz buhar yayar.", rating: 5, badge: "Popüler", img: "https://image.qwenlm.ai/public_source/82bc56c7-affb-4a8d-b6a9-68a890f7d22a/10d681615-7e31-4bc9-b0a9-01faae2885ba.png" },
+            { id: 5, name: "Aromaterapi Set", price: 599, category: "set", desc: "5 farklı esansiyel yağ (lavanta, okaliptüs, nane, limon, çay ağacı), difüzör ve rehber kitapça içerir.", rating: 5, badge: "Hediye", img: "https://image.qwenlm.ai/public_source/82bc56c7-affb-4a8d-b6a9-68a890f7d22a/11630fd44-88bc-4983-bfa3-2d0e38aef26b.png" },
+            { id: 6, name: "Bergamot Yağı", price: 199, category: "oil", desc: "İtalyan bergamot meyvesinin kabuğundan sıkılan yağ. Ruh halini iyileştirir, sakinleştirici etkiye sahiptir.", rating: 4, badge: "", img: "https://image.qwenlm.ai/public_source/82bc56c7-affb-4a8d-b6a9-68a890f7d22a/10d681615-7e31-4bc9-b0a9-01faae2885ba.png" },
+            { id: 7, name: "Nane & Okaliptüs Mum", price: 279, category: "candle", desc: "Ferahlatıcı nane ve okaliptüs karışımı ile üretilmiş, konsantrasyonu artıran aromaterapi mumu.", rating: 5, badge: "", img: "https://image.qwenlm.ai/public_source/82bc56c7-affb-4a8d-b6a9-68a890f7d22a/11630fd44-88bc-4983-bfa3-2d0e38aef26b.png" },
+            { id: 8, name: "Seramik Difüzör", price: 449, category: "diffuser", desc: "El yapımı seramik gövde, 500ml su kapasitesi, LED ışık efekti ve otomatik kapanma özelliği.", rating: 5, badge: "Premium", img: "https://image.qwenlm.ai/public_source/82bc56c7-affb-4a8d-b6a9-68a890f7d22a/10d681615-7e31-4bc9-b0a9-01faae2885ba.png" },
+        ];
+
+        // Cart State
+        let cart = [];
+
+        // Render Products
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('products-grid');
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+            
+            grid.innerHTML = filtered.map((p, i) => `
+                <div class="product-card scroll-reveal bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2 group" style="transition-delay: ${i * 0.08}s">
+                    <div class="relative overflow-hidden cursor-pointer" onclick="openProductModal(${p.id})">
+                        <img src="${p.img}" alt="${p.name}" class="product-img w-full h-56 object-cover">
+                        ${p.badge ? `<span class="absolute top-3 left-3 px-3 py-1 bg-sage-500 text-white text-xs font-medium rounded-full">${p.badge}</span>` : ''}
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="px-4 py-2 bg-white/90 rounded-full text-sm font-medium text-sage-800">Detayları Gör</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-medium text-sage-400 uppercase tracking-wider">${getCategoryName(p.category)}</span>
+                            <span class="text-yellow-400 text-sm">${'★'.repeat(p.rating)}${'☆'.repeat(5-p.rating)}</span>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-sage-800 mb-2">${p.name}</h3>
+                        <p class="text-sm text-sage-500 mb-4 line-clamp-2">${p.desc}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-sage-800">₺${p.price}</span>
+                            <button onclick="addToCart(${p.id})" class="w-10 h-10 rounded-xl bg-sage-100 hover:bg-sage-500 text-sage-600 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Re-observe new elements
+            observeElements();
+        }
+
+        function getCategoryName(cat) {
+            const names = { oil: 'Esansiyel Yağ', candle: 'Mum', diffuser: 'Difüzör', set: 'Set' };
+            return names[cat] || cat;
+        }
+
+        // Filter Buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-sage-500', 'text-white');
+                    b.classList.add('bg-white', 'text-sage-600');
+                });
+                btn.classList.remove('bg-white', 'text-sage-600');
+                btn.classList.add('bg-sage-500', 'text-white');
+                renderProducts(btn.dataset.filter);
+            });
+        });
+
+        // Cart Functions
+        function addToCart(productId, qty = 1) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({ ...product, qty });
+            }
+            updateCartUI();
+            showToast(`${product.name} sepete eklendi!`);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) removeFromCart(productId);
+                else updateCartUI();
+            }
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const itemsEl = document.getElementById('cart-items');
+            const emptyEl = document.getElementById('cart-empty');
+            const footerEl = document.getElementById('cart-footer');
+            const totalEl = document.getElementById('cart-total');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            
+            countEl.textContent = totalItems;
+            countEl.style.opacity = totalItems > 0 ? '1' : '0';
+            
+            if (cart.length === 0) {
+                emptyEl.style.display = 'block';
+                footerEl.classList.add('hidden');
+                itemsEl.innerHTML = emptyEl.outerHTML;
+            } else {
+                footerEl.classList.remove('hidden');
+                itemsEl.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 p-4 bg-sage-50 rounded-xl">
+                        <img src="${item.img}" alt="${item.name}" class="w-20 h-20 rounded-lg object-cover">
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-sage-800 text-sm">${item.name}</h4>
+                            <p class="text-sage-500 text-sm">₺${item.price}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateCartQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-sage-200 flex items-center justify-center text-sage-600 hover:bg-sage-100 text-sm">−</button>
+                                <span class="text-sm font-medium min-w-[20px] text-center">${item.qty}</span>
+                                <button onclick="updateCartQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white border border-sage-200 flex items-center justify-center text-sage-600 hover:bg-sage-100 text-sm">+</button>
+                                <button onclick="removeFromCart(${item.id})" class="ml-auto text-sage-400 hover:text-red-500 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            totalEl.textContent = `₺${totalPrice}`;
+        }
+
+        // Cart Sidebar Toggle
+        const cartBtn = document.getElementById('cart-btn');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartBackdrop = document.getElementById('cart-backdrop');
+        const cartPanel = document.getElementById('cart-panel');
+        const cartClose = document.getElementById('cart-close');
+
+        cartBtn.addEventListener('click', () => {
+            cartSidebar.classList.remove('pointer-events-none');
+            cartBackdrop.classList.add('opacity-100');
+            cartPanel.classList.remove('translate-x-full');
+        });
+
+        function closeCart() {
+            cartBackdrop.classList.remove('opacity-100');
+            cartPanel.classList.add('translate-x-full');
+            setTimeout(() => cartSidebar.classList.add('pointer-events-none'), 300);
+        }
+
+        cartClose.addEventListener('click', closeCart);
+        cartBackdrop.addEventListener('click', closeCart);
+
+        // Product Modal
+        let modalQty = 1;
+        let currentModalProduct = null;
+
+        function openProductModal(productId) {
+            const p = products.find(prod => prod.id === productId);
+            if (!p) return;
+            currentModalProduct = p;
+            modalQty = 1;
+            
+            document.getElementById('modal-image').src = p.img;
+            document.getElementById('modal-image').alt = p.name;
+            document.getElementById('modal-category').textContent = getCategoryName(p.category);
+            document.getElementById('modal-stars').textContent = '★'.repeat(p.rating) + '☆'.repeat(5-p.rating);
+            document.getElementById('modal-title').textContent = p.name;
+            document.getElementById('modal-desc').textContent = p.desc;
+            document.getElementById('modal-price').textContent = `₺${p.price}`;
+            document.getElementById('modal-qty').textContent = '1';
+            
+            document.getElementById('product-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('product-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('modal-close').addEventListener('click', closeModal);
+        document.getElementById('product-modal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeModal();
+        });
+
+        document.getElementById('qty-minus').addEventListener('click', () => {
+            if (modalQty > 1) {
+                modalQty--;
+                document.getElementById('modal-qty').textContent = modalQty;
+            }
+        });
+
+        document.getElementById('qty-plus').addEventListener('click', () => {
+            modalQty++;
+            document.getElementById('modal-qty').textContent = modalQty;
+        });
+
+        document.getElementById('modal-add-cart').addEventListener('click', () => {
+            if (currentModalProduct) {
+                addToCart(currentModalProduct.id, modalQty);
+                closeModal();
+            }
+        });
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        // Contact Form
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('form-success').classList.remove('hidden');
+            e.target.reset();
+            setTimeout(() => {
+                document.getElementById('form-success').classList.add('hidden');
+            }, 5000);
+        });
+
+        // Newsletter Form
+        document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('newsletter-success').classList.remove('hidden');
+            e.target.reset();
+            setTimeout(() => {
+                document.getElementById('newsletter-success').classList.add('hidden');
+            }, 4000);
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/90', 'backdrop-blur-lg', 'shadow-sm');
+            } else {
+                navbar.classList.remove('bg-white/90', 'backdrop-blur-lg', 'shadow-sm');
+            }
+            
+            // Active nav link
+            const sections = ['home', 'about', 'products', 'benefits', 'testimonials', 'contact'];
+            const scrollPos = window.scrollY + 100;
+            sections.forEach(id => {
+                const section = document.getElementById(id);
+                if (section) {
+                    const top = section.offsetTop;
+                    const bottom = top + section.offsetHeight;
+                    const link = document.querySelector(`.nav-link[href="#${id}"]`);
+                    if (link) {
+                        if (scrollPos >= top && scrollPos < bottom) {
+                            link.classList.add('active');
+                        } else {
+                            link.classList.remove('active');
+                        }
+                    }
+                }
+            });
+        });
+
+        // Mobile Menu
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Scroll Reveal Observer
+        function observeElements() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+            document.querySelectorAll('.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Counter Animation
+        function animateCounters() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const target = parseInt(el.dataset.target);
+                        let current = 0;
+                        const increment = target / 60;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                current = target;
+                                clearInterval(timer);
+                            }
+                            el.textContent = Math.floor(current).toLocaleString('tr-TR') + (target === 100 ? '%' : '+');
+                        }, 25);
+                        observer.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            document.querySelectorAll('.counter-number').forEach(el => observer.observe(el));
+        }
+
+        // Breathing Exercise
+        let breathInterval = null;
+        let breathRunning = false;
+
+        document.getElementById('breath-start-btn').addEventListener('click', startBreathing);
+        document.getElementById('breath-stop-btn').addEventListener('click', stopBreathing);
+
+        function startBreathing() {
+            if (breathRunning) return;
+            breathRunning = true;
+            document.getElementById('breath-start-btn').classList.add('hidden');
+            document.getElementById('breath-stop-btn').classList.remove('hidden');
+            
+            runBreathCycle();
+        }
+
+        function runBreathCycle() {
+            if (!breathRunning) return;
+            
+            const circle = document.getElementById('breath-circle-inner');
+            const circleOuter = document.getElementById('breath-circle-outer');
+            const text = document.getElementById('breath-text');
+            const instruction = document.getElementById('breath-instruction');
+            
+            // Inhale - 4 seconds
+            circleOuter.style.width = '180px';
+            circleOuter.style.height = '180px';
+            circleOuter.style.margin = '-16px';
+            circle.style.width = '120px';
+            circle.style.height = '120px';
+            text.textContent = 'Nefes Al';
+            instruction.textContent = 'Burundan derin nefes alın... (4 saniye)';
+            
+            setTimeout(() => {
+                if (!breathRunning) return;
+                // Hold - 7 seconds
+                text.textContent = 'Tut';
+                instruction.textContent = 'Nefesinizi tutun... (7 saniye)';
+                
+                setTimeout(() => {
+                    if (!breathRunning) return;
+                    // Exhale - 8 seconds
+                    circleOuter.style.width = '140px';
+                    circleOuter.style.height = '140px';
+                    circleOuter.style.margin = '-4px';
+                    circle.style.width = '90px';
+                    circle.style.height = '90px';
+                    text.textContent = 'Nefes Ver';
+                    instruction.textContent = 'Yavaşça nefes verin... (8 saniye)';
+                    
+                    setTimeout(() => {
+                        if (!breathRunning) return;
+                        runBreathCycle();
+                    }, 8000);
+                }, 7000);
+            }, 4000);
+        }
+
+        function stopBreathing() {
+            breathRunning = false;
+            document.getElementById('breath-start-btn').classList.remove('hidden');
+            document.getElementById('breath-stop-btn').classList.add('hidden');
+            document.getElementById('breath-text').textContent = 'Başlat';
+            document.getElementById('breath-instruction').textContent = 'Nefes egzersizini başlatmak için tıklayın';
+            
+            const circleOuter = document.getElementById('breath-circle-outer');
+            const circle = document.getElementById('breath-circle-inner');
+            circleOuter.style.width = '12rem';
+            circleOuter.style.height = '12rem';
+            circleOuter.style.margin = '0';
+            circle.style.width = '8rem';
+            circle.style.height = '8rem';
+        }
+
+        // Falling Petals
+        function createPetals() {
+            const container = document.getElementById('petals-container');
+            const colors = ['#d3d9c8', '#b3bea1', '#ede0ff', '#dfc7ff', '#f3dbb6'];
+            
+            for (let i = 0; i < 15; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.width = (8 + Math.random() * 8) + 'px';
+                petal.style.height = (8 + Math.random() * 8) + 'px';
+                petal.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                petal.style.borderRadius = '50% 0 50% 50%';
+                petal.style.animation = `petalFall ${8 + Math.random() * 12}s linear ${Math.random() * 10}s infinite`;
+                petal.style.opacity = 0.3 + Math.random() * 0.3;
+                container.appendChild(petal);
+            }
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeCart();
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            animateCounters();
+            createPetals();
+            observeElements();
+        });
+    </script>
+</body>
+</html>
+
